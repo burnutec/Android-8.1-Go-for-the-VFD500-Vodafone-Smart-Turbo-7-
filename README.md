@@ -27,7 +27,7 @@ Project Log:
 
 Doesn't work : 
  - Front Camera , Powered off Charging.
-Untested:
+Untested :
  - Flash, 4G network,
  - Call , Messages , Charging LED.
 
