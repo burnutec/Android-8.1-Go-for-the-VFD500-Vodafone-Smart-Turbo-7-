@@ -13,6 +13,7 @@ Variants: VFD500/501/502.
 - Bluetooth 4.0.
 - AGPS.
 - Accelerometer.
+- 3.5mm Audio Jack.
 - Removable 2000mAh battery.
 - Customized Android 6.0.
 
