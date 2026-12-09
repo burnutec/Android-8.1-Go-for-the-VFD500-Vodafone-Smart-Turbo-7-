@@ -21,4 +21,9 @@ Project Log:
 ( 2026.12.09 )
 Works:
  - Screen + Touchscreen + Capacitive keys + Key Light.
- - Sound
+ - Sound , Bluetooth , Wifi.
+ - Battery Charging and Estimates
+ - Back Camera , green picture no tuning yet. 
+
+Doesn't work / Untested: Front camera , Flash , Powered off charging , 4G network,
+Call , Messages , Charging LED.
