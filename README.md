@@ -25,9 +25,9 @@ Project Log:
  - Battery Charging and Estimates
  - Back Camera , unusable with Stock Camera App. Open Camera can use it just fine.
 
-Doesn't work / Untested: Flash , Powered off charging , 4G network,
+Doesn't work : Front Camera.
+Untested: Flash , Powered off charging , 4G network,
 Call , Messages , Charging LED.
-Front Camera doesn't work.
 
 Credits:
  - Kernel 3.18.79 base Nokia 1 HMD (MT6737M) V1.43E & Vendor (FRT-140A OST, Mali r18p0) adapted to the VFD500.
