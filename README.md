@@ -33,3 +33,5 @@ Credits:
  - My own Phone's dump (done by burnutec): Vodafone v8FCU firmware (modem, stock settings reference)
  - LineageOS 15.1 ( Android 8.1 Go )
  - MediaTek / Nokia connectivity modules (CRC-adapted)
+   
+Warning: DO NOT format these partitons: nvdata , nvram , protect1, protect2
