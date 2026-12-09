@@ -25,9 +25,9 @@ Project Log:
  - Battery Charging and Estimates
  - Back Camera , unusable with Stock Camera App. Open Camera can use it just fine.
 
-Doesn't work : 
+*Doesn't work : 
  - Front Camera , Powered off Charging.
-Untested :
+*Untested :
  - Flash, 4G network,
  - Call , Messages , Charging LED.
 
