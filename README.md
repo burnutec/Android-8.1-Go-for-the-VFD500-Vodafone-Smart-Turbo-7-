@@ -1,12 +1,19 @@
 The VFD 500 , also known as Vodafone Smart Turbo 7.
 Released in 2016.
-Variants: VFD500/501.
+Variants: VFD500/501/502.
 
 - Specs:
-- 5" 854x480 LCD
-- 8GB Storage 
-- 1GB RAM
-- MT6735M 4x1Ghz SOC
+- 5" 854x480 LCD.
+- 8GB Storage. 
+- 1GB RAM.
+- MT6735M 4x1Ghz SOC.
 - 4G Connection , Region dependent.
-- 5Mpx Back & 0.3 Mpx Front Cameras.
+- 5Mpx Back & 2Mpx Front Cameras.
+- Wifi 2.4GHz & 5Ghz.
+- Bluetooth 4.0.
+- AGPS.
+- Accelerometer.
+- Removable 2000mAh battery.
 - Customized Android 6.0.
+
+Project Log:
