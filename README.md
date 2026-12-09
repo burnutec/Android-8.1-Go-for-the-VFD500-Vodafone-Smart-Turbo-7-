@@ -30,3 +30,6 @@ Call , Messages , Charging LED.
 
 Credits:
  - Kernel 3.18.79 base Nokia 1 HMD (MT6737M) V1.43E & Vendor (FRT-140A OST, Mali r18p0) adapted to the VFD500.
+ - My own Phone's dump (done by burnutec): Vodafone v8FCU firmware (modem, stock settings reference)
+ - LineageOS 15.1 ( Android 8.1 Go )
+ - MediaTek / Nokia connectivity modules (CRC-adapted)
