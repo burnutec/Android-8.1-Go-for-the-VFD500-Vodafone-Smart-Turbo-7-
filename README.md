@@ -18,3 +18,7 @@ Variants: VFD500/501/502.
 - Customized Android 6.0.
 
 Project Log:
+( 2026.12.09 )
+Works:
+ - Screen + Touchscreen + Capacitive keys + Key Light.
+ - Sound
