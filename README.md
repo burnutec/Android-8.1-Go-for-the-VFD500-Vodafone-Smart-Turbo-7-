@@ -9,7 +9,7 @@ Variants: VFD500/501/502.
 - MT6735M 4x1Ghz SOC.
 - 4G Connection , Region dependent.
 - 5Mpx Back & 2Mpx Front Cameras.
-- Wifi 2.4GHz & 5Ghz.
+- Wifi 2.4GHz B/G/N.
 - Bluetooth 4.0.
 - AGPS.
 - Accelerometer.
