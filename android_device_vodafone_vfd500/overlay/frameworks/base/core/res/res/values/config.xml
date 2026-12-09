@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VFD 500 (Vodafone Smart Turbo 7) framework overlay -->
+<resources>
+    <!-- 3 capacitive keys below the screen: HOME(1) + BACK(2) + MENU(4) -->
+    <bool name="config_showNavigationBar">false</bool>
+
+    <!-- Low-RAM / Go -->
+    <bool name="config_enableMultiUserUI">false</bool>
+    <integer name="config_multiuserMaximumUsers">1</integer>
+
+    <!-- Backlight -->
+    <integer name="config_screenBrightnessSettingMinimum">10</integer>
+    <integer name="config_screenBrightnessSettingDefault">102</integer>
+    <integer name="config_screenBrightnessDim">10</integer>
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>128</item><item>256</item><item>512</item><item>1024</item><item>2048</item><item>4096</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>20</item><item>40</item><item>70</item><item>110</item><item>160</item><item>220</item><item>255</item>
+    </integer-array>
+
+    <!-- Notification LED (PMIC ISINK, red only) -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+
+    <!-- Single SIM, LTE -->
+    <bool name="config_sms_capable">true</bool>
+    <bool name="config_voice_capable">true</bool>
+
+    <!-- Wi-Fi / tethering -->
+    <string-array translatable="false" name="config_tether_wifi_regexs"><item>ap\\d</item><item>wlan\\d</item></string-array>
+    <string-array translatable="false" name="config_tether_usb_regexs"><item>rndis\\d</item></string-array>
+    <string-array translatable="false" name="config_tether_bluetooth_regexs"><item>bt-pan</item></string-array>
+    <bool name="config_wifi_background_scan_support">false</bool>
+
+    <!-- Battery: 2000 mAh -->
+    <integer name="config_lowBatteryWarningLevel">15</integer>
+    <integer name="config_criticalBatteryWarningLevel">5</integer>
+</resources>

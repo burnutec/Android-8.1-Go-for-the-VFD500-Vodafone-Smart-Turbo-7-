@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VFD 500: LineageOS SDK overlay -->
+<resources>
+    <!-- 3 capacitive keys below the screen: HOME(1) + BACK(2) + MENU(4) -->
+    <integer name="config_deviceHardwareKeys">7</integer>
+    <integer name="config_deviceHardwareWakeKeys">0</integer>
+
+    <!-- Notification LED (PMIC ISINK, red only) -->
+    <bool name="config_multiColorBatteryLed">false</bool>
+</resources>
