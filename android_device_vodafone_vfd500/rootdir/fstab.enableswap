@@ -1,0 +1,3 @@
+# zram swap, used by "swapon_all /fstab.enableswap" in the Nokia vendor init.mt6735.rc
+# 384 MB lz4 for the 1 GB VFD 500
+/dev/block/zram0 none swap defaults zramsize=402653184,max_comp_streams=4

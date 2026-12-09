@@ -1,0 +1,4 @@
+# Imported by the Nokia vendor init.project.rc. On the Nokia 1 this pulled in
+# FIH CDA/overlay scripts that don't apply here; on the VFD 500 it carries the
+# device specifics instead.
+import /init.vfd500.rc

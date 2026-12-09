@@ -1,0 +1,22 @@
+# VFD 500 (Vodafone Smart Turbo 7) specific init
+on init
+    write /sys/block/zram0/comp_algorithm lz4
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 100
+
+on boot
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chmod 0664 /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/leds/red/brightness
+    chmod 0664 /sys/class/leds/red/brightness
+
+# Wi-Fi MAC in NVRAM (see /vendor/bin/vfd500_wifimac.sh)
+service vfd500_wifimac /vendor/bin/vfd500_wifimac.sh
+    class main
+    user root
+    group root system
+    oneshot
+    disabled
+
+on property:service.nvram_init=Ready
+    start vfd500_wifimac
