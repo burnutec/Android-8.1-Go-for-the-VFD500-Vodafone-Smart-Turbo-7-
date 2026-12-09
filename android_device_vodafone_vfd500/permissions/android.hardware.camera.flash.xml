@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VFD 500: rear camera is fixed-focus but has an LED flash.
+     AOSP only ships camera.flash-autofocus.xml, so declare flash alone. -->
+<permissions>
+    <feature name="android.hardware.camera.flash" />
+</permissions>
