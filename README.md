@@ -24,8 +24,8 @@ Project Log:
  - Sound , Bluetooth , Wifi.
  - Battery Charging and Estimates
  - Back Camera , unusable with Stock Camera App. Open Camera can use it just fine.
-*   
-(2026.12.10 )
+ 
+* (2026.12.10 )
  - Own TWRP recovery, installing zips.
 
 * Doesn't work : 
