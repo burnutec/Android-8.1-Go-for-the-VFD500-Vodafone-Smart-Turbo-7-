@@ -24,6 +24,9 @@ Project Log:
  - Sound , Bluetooth , Wifi.
  - Battery Charging and Estimates
  - Back Camera , unusable with Stock Camera App. Open Camera can use it just fine.
+*   
+(2026.12.10 )
+ - Own TWRP recovery, installing zips.
 
 * Doesn't work : 
  - Front Camera , Powered off Charging.
@@ -36,5 +39,6 @@ Credits:
  - My own Phone's dump (done by burnutec): Vodafone v8FCU firmware (modem, stock settings reference)
  - LineageOS 15.1 ( Android 8.1 Go )
  - MediaTek / Nokia connectivity modules (CRC-adapted)
-   
+ - TeamWin fot TWRP recovery.
+*    
 Warning: DO NOT format these partitons: nvdata , nvram , protect1, protect2
