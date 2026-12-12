@@ -27,7 +27,9 @@ Project Log:
  
  * (2026.12.10 )
  - Own TWRP recovery, installing zips.
-
+ 
+ * (2026.12.12 )
+  - Powered off charging.
 * Doesn't work : 
  - Front Camera , Powered off Charging.
 * Untested :
