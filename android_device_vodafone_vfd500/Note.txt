@@ -1,0 +1,1 @@
+place adbpub.key here from yor Windows / Linx session to have adb Access.

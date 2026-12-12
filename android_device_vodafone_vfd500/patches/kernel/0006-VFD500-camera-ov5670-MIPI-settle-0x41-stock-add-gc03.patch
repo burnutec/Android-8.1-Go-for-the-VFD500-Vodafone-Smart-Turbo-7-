@@ -1,0 +1,87 @@
+From 49e42c11641c5e58ca612e2631b87e1d55f2cdb9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 20:13:33 +0100
+Subject: [PATCH 06/12] VFD500 camera: ov5670 MIPI settle 0x41 (stock), add
+ gc0310_mipi_yuv front sensor
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ arch/arm/configs/VFD500_defconfig                    |  2 +-
+ .../src/mt6735m/ov5670_mipi_raw/ov5670mipi_Sensor.c  | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/arch/arm/configs/VFD500_defconfig b/arch/arm/configs/VFD500_defconfig
+index 00873310..0d73a9d3 100644
+--- a/arch/arm/configs/VFD500_defconfig
++++ b/arch/arm/configs/VFD500_defconfig
+@@ -231,7 +231,7 @@ CONFIG_MTK_GPT_SCHEME_SUPPORT=y
+ CONFIG_MTK_CLKMGR=y
+ CONFIG_MTK_FREQ_HOPPING=y
+ CONFIG_MTK_THERMAL_PA_VIA_ATCMD=y
+-CONFIG_CUSTOM_KERNEL_IMGSENSOR="s5k5e8_mipi_raw ov5670_mipi_raw gc2355_mipi_raw"
++CONFIG_CUSTOM_KERNEL_IMGSENSOR="ov5670_mipi_raw gc0310_mipi_yuv s5k5e8_mipi_raw gc2355_mipi_raw"
+ CONFIG_MTK_CMDQ=y
+ CONFIG_MTK_FLASHLIGHT=y
+ CONFIG_CUSTOM_KERNEL_FLASHLIGHT="constant_flashlight"
+diff --git a/drivers/misc/mediatek/imgsensor/src/mt6735m/ov5670_mipi_raw/ov5670mipi_Sensor.c b/drivers/misc/mediatek/imgsensor/src/mt6735m/ov5670_mipi_raw/ov5670mipi_Sensor.c
+index 229588e4..cfaf19d2 100644
+--- a/drivers/misc/mediatek/imgsensor/src/mt6735m/ov5670_mipi_raw/ov5670mipi_Sensor.c
++++ b/drivers/misc/mediatek/imgsensor/src/mt6735m/ov5670_mipi_raw/ov5670mipi_Sensor.c
+@@ -69,7 +69,7 @@ static imgsensor_info_struct imgsensor_info = {
+ 		.grabwindow_width = 1280,		//record different mode's width of grabwindow
+ 		.grabwindow_height = 960,		//record different mode's height of grabwindow
+ 		/*	 following for MIPIDataLowPwr2HighSpeedSettleDelayCount by different scenario	*/
+-		.mipi_data_lp2hs_settle_dc = 85,//unit , ns
++		.mipi_data_lp2hs_settle_dc = 0x41,//VFD500: stock TCL value (85 gives striped preview)
+ 		/*	 following for GetDefaultFramerateByScenario()	*/
+ 		.max_framerate = 300,
+ 	},
+@@ -81,7 +81,7 @@ static imgsensor_info_struct imgsensor_info = {
+ 		.starty = 0,
+ 		.grabwindow_width = 2560,
+ 		.grabwindow_height = 1920,
+-		.mipi_data_lp2hs_settle_dc = 85,//unit , ns
++		.mipi_data_lp2hs_settle_dc = 0x41,//VFD500: stock TCL value (85 gives striped preview)
+ 		.max_framerate = 300,
+ 	},
+ 	.cap1 = {							//capture for PIP 24fps relative information, capture1 mode must use same framelength, linelength with Capture mode for shutter calculate
+@@ -92,7 +92,7 @@ static imgsensor_info_struct imgsensor_info = {
+ 		.starty = 0,
+ 		.grabwindow_width = 2560,
+ 		.grabwindow_height = 1920,
+-		.mipi_data_lp2hs_settle_dc = 85,//unit , ns
++		.mipi_data_lp2hs_settle_dc = 0x41,//VFD500: stock TCL value (85 gives striped preview)
+ 		.max_framerate = 150,	//less than 13M(include 13M),cap1 max framerate is 24fps,16M max framerate is 20fps, 20M max framerate is 15fps
+ 	},
+ 	.normal_video = {
+@@ -103,7 +103,7 @@ static imgsensor_info_struct imgsensor_info = {
+ 		.starty = 0,
+ 		.grabwindow_width = 1280,
+ 		.grabwindow_height = 960,
+-		.mipi_data_lp2hs_settle_dc = 85,//unit , ns
++		.mipi_data_lp2hs_settle_dc = 0x41,//VFD500: stock TCL value (85 gives striped preview)
+ 		.max_framerate = 300,
+ 	},
+ 	.hs_video = {
+@@ -114,7 +114,7 @@ static imgsensor_info_struct imgsensor_info = {
+ 		.starty = 0,
+ 		.grabwindow_width = 640,
+ 		.grabwindow_height = 480,
+-		.mipi_data_lp2hs_settle_dc = 85,//unit , ns
++		.mipi_data_lp2hs_settle_dc = 0x41,//VFD500: stock TCL value (85 gives striped preview)
+ 		.max_framerate = 1200,
+ 	},
+ 	.slim_video = {
+@@ -125,7 +125,7 @@ static imgsensor_info_struct imgsensor_info = {
+ 		.starty = 0,
+ 		.grabwindow_width = 1280,
+ 		.grabwindow_height = 960,
+-		.mipi_data_lp2hs_settle_dc = 85,//unit , ns
++		.mipi_data_lp2hs_settle_dc = 0x41,//VFD500: stock TCL value (85 gives striped preview)
+ 		.max_framerate = 300,
+ 	},
+ 	.margin = 4,			//sensor framelength & shutter margin
+-- 
+2.43.0
+

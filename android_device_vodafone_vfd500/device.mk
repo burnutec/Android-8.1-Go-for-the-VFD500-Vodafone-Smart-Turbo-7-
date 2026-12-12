@@ -29,17 +29,18 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/fstab.enableswap:root/fstab.enableswap \
     $(LOCAL_PATH)/rootdir/bin/vfd500_wifimac.sh:$(TARGET_COPY_OUT_VENDOR)/bin/vfd500_wifimac.sh \
     $(LOCAL_PATH)/rootdir/init.mtk.device.rc:root/init.mtk.device.rc \
-    $(LOCAL_PATH)/rootdir/init.vfd500.rc:root/init.vfd500.rc
+    $(LOCAL_PATH)/rootdir/init.vfd500.rc:root/init.vfd500.rc \
+    $(LOCAL_PATH)/rootdir/vfd500_charger_bl.sh:root/vfd500_charger_bl.sh
 
 # VFD500's own modem / DSP / connectivity firmware (must NOT come from the Nokia 1:
 # it carries the VFD500 LTE bands and RF calibration format). The Nokia 8.1 modem
-# loader names images modem_1_lwg_<4|5|6>; install the VFD500 modem under both naming
+# loader names images modem_1_lwg_<2|4|5|6> (VFD500 kernel asks for _2: fih_hwid 0, modem_num 2); install the VFD500 modem under both naming
 # styles so whichever name ccci_mdinit asks for, it gets the VFD500 image.
 PRODUCT_COPY_FILES += \
     $(foreach f,$(shell cd $(LOCAL_PATH)/firmware && find . -type f | sed 's|^\./||'),\
         $(LOCAL_PATH)/firmware/$(f):$(TARGET_COPY_OUT_VENDOR)/firmware/$(f))
 PRODUCT_COPY_FILES += \
-    $(foreach n,4 5 6,\
+    $(foreach n,2 4 5 6,\
         $(LOCAL_PATH)/firmware/modem_1_lwg_n.img:$(TARGET_COPY_OUT_VENDOR)/firmware/modem_1_lwg_$(n).img \
         $(LOCAL_PATH)/firmware/dsp_1_lwg_n.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/dsp_1_lwg_$(n).bin \
         $(LOCAL_PATH)/firmware/catcher_filter_1_lwg_n.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/catcher_filter_1_lwg_$(n).bin \
@@ -51,20 +52,18 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/mtk-kpd.kl:system/usr/keylayout/mtk-kpd.kl \
     $(LOCAL_PATH)/keylayout/ACCDET.kl:system/usr/keylayout/ACCDET.kl
 
-# Hardware features (no autofocus, no compass, no gyro on the VFD500)
+# Hardware features (rear camera only - front disabled in the kernel, flash pins unknown;
+# no autofocus, no compass, no gyro on the VFD500)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml \
     frameworks/native/data/etc/android.hardware.camera.xml:system/etc/permissions/android.hardware.camera.xml \
-    frameworks/native/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
-    $(LOCAL_PATH)/permissions/android.hardware.camera.flash.xml:system/etc/permissions/android.hardware.camera.flash.xml \
+    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:system/etc/permissions/android.hardware.camera.flash-autofocus.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:system/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:system/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:system/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:system/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:system/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.distinct.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.distinct.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
@@ -73,7 +72,8 @@ PRODUCT_COPY_FILES += \
 
 # Apps / tools (keep it lean for 1 GB)
 PRODUCT_PACKAGES += \
-    Camera2 \
+    OpenCamera \
+    NewPipe \
     Stk
 
 PRODUCT_PACKAGES += \
@@ -111,7 +111,17 @@ endif
 PRODUCT_COPY_FILES += \
     $(foreach m,$(notdir $(wildcard $(LOCAL_PATH)/prebuilt/modules/*.ko)),$(LOCAL_PATH)/prebuilt/modules/$(m):$(TARGET_COPY_OUT_VENDOR)/lib/modules/$(m))
 
+# Lights: own HAL for the single white notification LED (lights/)
+PRODUCT_PACKAGES += \
+    lights.vfd500
+
 # GPS daemons (mnld, mtk_agpsd) link against these
 PRODUCT_PACKAGES += \
     libcurl \
     libandroid_net
+
+# TCL operator config read by the Vodafone modem through nvdata/md/CONFIG -> /system/custpack/raw
+# (from the stock VFD500 system.img; not in the public repo)
+ifneq ($(wildcard $(LOCAL_PATH)/custpack/raw),)
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/custpack/raw:system/custpack/raw
+endif

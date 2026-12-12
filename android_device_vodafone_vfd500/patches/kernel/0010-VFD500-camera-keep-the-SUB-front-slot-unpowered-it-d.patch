@@ -1,0 +1,45 @@
+From 3f85384b6a7e4822d4208b0e42e202a40e2d880d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 20:04:11 +0100
+Subject: [PATCH 10/12] VFD500 camera: keep the SUB (front) slot unpowered; it
+ delivers no frames
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ .../imgsensor/src/mt6735m/camera_hw/kd_camera_hw.c   | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/misc/mediatek/imgsensor/src/mt6735m/camera_hw/kd_camera_hw.c b/drivers/misc/mediatek/imgsensor/src/mt6735m/camera_hw/kd_camera_hw.c
+index 3c69d283..a2077b14 100755
+--- a/drivers/misc/mediatek/imgsensor/src/mt6735m/camera_hw/kd_camera_hw.c
++++ b/drivers/misc/mediatek/imgsensor/src/mt6735m/camera_hw/kd_camera_hw.c
+@@ -324,6 +324,12 @@ int kdCISModulePowerOn(CAMERA_DUAL_CAMERA_SENSOR_ENUM SensorIdx, char *currSenso
+ 
+ 
+ 
++	/* VFD500: front camera (gc2355) is detected but delivers no frames with the
++	 * Nokia camera stack (sensor port mapping). Keep the SUB slot unpowered so
++	 * it is never probed and Android only sees the rear camera. */
++	if (DUAL_CAMERA_SUB_SENSOR == SensorIdx)
++		return -EIO;
++
+ 	if (DUAL_CAMERA_MAIN_SENSOR == SensorIdx)
+ 		pinSetIdx = 0;
+ 	 else if (DUAL_CAMERA_SUB_SENSOR == SensorIdx)
+@@ -1596,6 +1602,12 @@ int kdCISModulePowerOn(CAMERA_DUAL_CAMERA_SENSOR_ENUM SensorIdx, char *currSenso
+ 
+ 
+ 
++	/* VFD500: front camera (gc2355) is detected but delivers no frames with the
++	 * Nokia camera stack (sensor port mapping). Keep the SUB slot unpowered so
++	 * it is never probed and Android only sees the rear camera. */
++	if (DUAL_CAMERA_SUB_SENSOR == SensorIdx)
++		return -EIO;
++
+ 	if (DUAL_CAMERA_MAIN_SENSOR == SensorIdx)
+ 		pinSetIdx = 0;
+ 	 else if (DUAL_CAMERA_SUB_SENSOR == SensorIdx)
+-- 
+2.43.0
+

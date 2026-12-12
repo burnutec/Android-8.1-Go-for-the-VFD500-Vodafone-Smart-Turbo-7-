@@ -5,6 +5,8 @@
     <integer name="config_deviceHardwareKeys">7</integer>
     <integer name="config_deviceHardwareWakeKeys">0</integer>
 
-    <!-- Notification LED (PMIC ISINK, red only) -->
-    <bool name="config_multiColorBatteryLed">false</bool>
+    <!-- Single white LED (PMIC ISINK, /sys/class/leds/red), lights.vfd500 HAL.
+         LIGHTS_BATTERY_LED (64) + LIGHTS_PULSATING_LED (8) = 72.
+         No RGB bits: any colour lights the white LED. -->
+    <integer name="config_deviceLightCapabilities">72</integer>
 </resources>

@@ -1,0 +1,68 @@
+From a03968db13b51e9b8436d1a9eb6082080635d5f0 Mon Sep 17 00:00:00 2001
+From: burnutec <burnutec@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 14:09:56 +0100
+Subject: [PATCH 11/12] VFD500: flash pins GPIO97 (enable/torch) and GPIO98
+ (flash) from the stock TCL kernel
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ arch/arm/boot/dts/VFD500.dts | 41 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/boot/dts/VFD500.dts b/arch/arm/boot/dts/VFD500.dts
+index bcbf99c3..f4897137 100644
+--- a/arch/arm/boot/dts/VFD500.dts
++++ b/arch/arm/boot/dts/VFD500.dts
+@@ -292,8 +292,47 @@
+ 	};
+ };
+ /* TOUCH end */
+-/* FLASHLIGHT: VFD500 flash GPIO not identified yet - no pin states */
++/* FLASHLIGHT GPIO: VFD500 pins from the stock TCL kernel (strobe_main_sid2_part1 FL_Enable):
++ * GPIO98 = FLASH_EN (flash0, high only for flash), GPIO97 = enable/torch (flash1, high when lit) */
++&pio {
++	flash_pins_flash0_state0: flash0@0 {
++	    pins_cmd_dat {
++			pins = <PINMUX_GPIO98__FUNC_GPIO98>;/*FLASH_EN (flash mode)*/
++			slew-rate = <1>; /*direction 0:in, 1:out*/
++			output-low;/*direction out used only. output_low or high*/
++		};
++	};
++	flash_pins_flash0_state1: flash0@1 {
++	    pins_cmd_dat {
++			pins = <PINMUX_GPIO98__FUNC_GPIO98>;/*FLASH_EN (flash mode)*/
++			slew-rate = <1>;
++			output-high;
++		};
++	};
++	flash_pins_flash1_state0: flash1@0 {
++	    pins_cmd_dat {
++			pins = <PINMUX_GPIO97__FUNC_GPIO97>;/*FLASH_CONCRL (torch/enable)*/
++			slew-rate = <1>; /*direction 0:in, 1:out*/
++			output-low;/*direction out used only. output_low or high*/
++		};
++	};
++	flash_pins_flash1_state1: flash1@1 {
++	    pins_cmd_dat {
++			pins = <PINMUX_GPIO97__FUNC_GPIO97>;/*FLASH_CONCRL (torch/enable)*/
++			slew-rate = <1>;
++			output-high;
++		};
++	};
++	flash_pins_default: flashdefault {
++	};
++};
+ &kd_camera_flashlight {
++	pinctrl-names = "default", "flash0_state0", "flash0_state1", "flash1_state0", "flash1_state1";
++	pinctrl-0 = <&flash_pins_default>;
++	pinctrl-1 = <&flash_pins_flash0_state0>;
++	pinctrl-2 = <&flash_pins_flash0_state1>;
++	pinctrl-3 = <&flash_pins_flash1_state0>;
++	pinctrl-4 = <&flash_pins_flash1_state1>;
+ 	status = "okay";
+ };
+ /* FLASHLIGHT GPIO end */
+-- 
+2.43.0
+

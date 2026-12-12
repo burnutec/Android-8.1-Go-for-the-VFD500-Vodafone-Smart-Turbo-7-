@@ -200,6 +200,8 @@ SETS = {
     "ro.telephony.sim.count": "1",
     "persist.radio.multisim.config": "ss",
     "persist.sys.usb.config": "mtp,adb",
+    # VFD500 modem is single-mode lwg (LTE-FDD/WCDMA/GSM), not a world-mode image
+    "ro.mtk_md_world_mode_support": "0",
 }
 DROPS = {"ro.hardware.gatekeeper", "ro.hardware.keystore", "ro.hardware.kmsetkey",
          # Nokia fingerprint != ours -> "vendor image mismatch" warning at boot

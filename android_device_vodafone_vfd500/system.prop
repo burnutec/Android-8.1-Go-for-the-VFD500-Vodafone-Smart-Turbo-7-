@@ -16,7 +16,7 @@ ro.mediatek.platform=MT6735
 ro.mediatek.chip_ver=S01
 ro.mediatek.version.release=VFD500
 ro.mtk_lte_support=1
-ro.mtk_md_world_mode_support=1
+ro.mtk_md_world_mode_support=0
 ro.mtk_world_phone=0
 
 # Connectivity (MT6627 combo via WMT)
@@ -45,3 +45,13 @@ ro.wlan.gen=gen2
 
 # Nokia vendor ships the pre-O name; MediaProfiles only probes media_profiles_V1_0.xml
 media.settings.xml=/vendor/etc/media_profiles.xml
+
+# Modem (stock Vodafone v8FCU): lwg image, operator profile 0x06 (Vodafone)
+ro.mtk_protocol1_rat_config=Lf/W/G
+ro.vendor.mtk_protocol1_rat_config=Lf/W/G
+ro.mtk_lte_support=1
+ro.mtk_md_sbp_custom_value=0x06
+persist.radio.mtk_dsbp_support=1
+
+# Lights: single white LED HAL (lights/) instead of Nokia lights.mt6737m (RGB)
+ro.hardware.lights=vfd500

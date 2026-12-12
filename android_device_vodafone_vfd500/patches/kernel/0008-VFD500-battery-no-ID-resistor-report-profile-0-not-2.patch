@@ -1,0 +1,31 @@
+From 4de71895427b41961b93f10bf12695a8a6b8822f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 17:18:19 +0100
+Subject: [PATCH 08/12] VFD500 battery: no ID resistor -> report profile 0, not
+ 255 (which blocked charging)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ drivers/power/mediatek/battery_meter_fg_20.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/power/mediatek/battery_meter_fg_20.c b/drivers/power/mediatek/battery_meter_fg_20.c
+index c6722883..cc436ed8 100644
+--- a/drivers/power/mediatek/battery_meter_fg_20.c
++++ b/drivers/power/mediatek/battery_meter_fg_20.c
+@@ -557,7 +557,10 @@ void fgauge_get_profile_id(void)
+ 		for (id = 0; id < TOTAL_BATTERY_NUMBER+1; id++) {
+ 			if (g_battery_id_voltage[id] == -1) {
+ 				g_fg_battery_id = 0; //use bat_id_0 battery's zcv.
+-				meter_to_common_battery_id(255);//for FTM
++				/* VFD500: the pack has no ID resistor (id_volt ~5mV). Reporting
++				 * 255 ("unknown") makes battery_common set cmd_discharging and
++				 * never charge; use the default profile 0 consistently. */
++				meter_to_common_battery_id(0);
+ 				bm_print(BM_LOG_CRTI, "[%s]: check bat_ID error, use default bat_id_0\n",__func__);
+ 			} else if ((id_volt > (g_battery_id_voltage[id] - POSITIVE_AND_NEGATIVE_RANGE))
+ 				&& (id_volt < (g_battery_id_voltage[id] + POSITIVE_AND_NEGATIVE_RANGE))) {
+-- 
+2.43.0
+

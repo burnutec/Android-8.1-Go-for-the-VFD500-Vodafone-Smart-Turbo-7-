@@ -1,0 +1,35 @@
+From c8daf9896485590bcf9eabdf8eb9c0e63aee4f7c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 18:14:38 +0100
+Subject: [PATCH 09/12] Add README for the VFD500 port
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ README.VFD500.md | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+ create mode 100644 README.VFD500.md
+
+diff --git a/README.VFD500.md b/README.VFD500.md
+new file mode 100644
+index 00000000..70e9f3ca
+--- /dev/null
++++ b/README.VFD500.md
+@@ -0,0 +1,14 @@
++# Kernel for the Vodafone Smart Turbo 7 (VFD 500) / Alcatel Pixi 4 (5) 4G
++
++Base: Nokia 1 (FRT) kernel 3.18.79, HMD open-source release V1.43E (first commit).
++All VFD 500 changes are separate commits on top.
++
++Build (arm, gcc 4.9 androideabi):
++
++    make O=out ARCH=arm VFD500_defconfig
++    make O=out ARCH=arm CROSS_COMPILE=arm-linux-androideabi- -j$(nproc) zImage-dtb
++
++Boot image: base 0x40000000, kernel +0x8000, ramdisk +0x04000000, tags +0x0e000000, page 2048,
++cmdline must stay short (TCL lk truncates ~100 chars).
++
++License: GPL-2.0 (see COPYING), as the upstream Linux kernel.
+-- 
+2.43.0
+

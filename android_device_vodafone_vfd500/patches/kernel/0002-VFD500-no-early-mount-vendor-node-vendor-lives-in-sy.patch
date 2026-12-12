@@ -1,0 +1,39 @@
+From 2ac66dbc6ea07be61292aa1b81cc5ace9075951b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 11:16:20 +0100
+Subject: [PATCH 02/12] VFD500: no early-mount vendor node (vendor lives in
+ /system)
+
+The Nokia 1 dts early-mounts by-name/vendor; the VFD500 has no vendor
+partition, so first-stage init waited for it and panicked (logo bootloop).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ arch/arm/configs/VFD500_defconfig | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm/configs/VFD500_defconfig b/arch/arm/configs/VFD500_defconfig
+index d9dbe172..00873310 100644
+--- a/arch/arm/configs/VFD500_defconfig
++++ b/arch/arm/configs/VFD500_defconfig
+@@ -558,8 +558,8 @@ CONFIG_CRYPTO_TWOFISH=y
+ CONFIG_CRYPTO_LZO=y
+ # CONFIG_CRYPTO_ANSI_CPRNG is not set
+ # CONFIG_CRYPTO_HW is not set
+-CONFIG_MTK_CHARGER_INTERFACE=y
+-CONFIG_CHARGER_RT9458=y
++# CONFIG_MTK_CHARGER_INTERFACE is not set
++# CONFIG_CHARGER_RT9458 is not set
+ CONFIG_MTK_HAFG_20=y
+ CONFIG_MTK_MT6311_SUPPORT=n
+ CONFIG_TRUSTY=y
+@@ -568,3 +568,5 @@ CONFIG_TRUSTY=y
+ # CONFIG_MTK_DTBO_FEATURE is not set
+ # CONFIG_BUILD_ARM_DTB_OVERLAY_IMAGE is not set
+ CONFIG_MTK_BMA222E=y
++# VFD500 charges via MT6328 PMIC linear charger (no external RT9458/FAN5405)
++CONFIG_MTK_LATE_MOUNT=y
+-- 
+2.43.0
+

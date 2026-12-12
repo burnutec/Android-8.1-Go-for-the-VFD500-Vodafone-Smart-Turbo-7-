@@ -1,0 +1,43 @@
+From 509e60f181687ddeea8b2c7d0120de0251c33fef Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 22:59:53 +0100
+Subject: [PATCH 03/12] VFD500: MD1 reserved memory 48MB+64KB to match the VFD
+ modem image
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ arch/arm/boot/dts/VFD500.dts  | 6 ++++++
+ arch/arm/boot/dts/mt6735m.dts | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/boot/dts/VFD500.dts b/arch/arm/boot/dts/VFD500.dts
+index 20bba51c..bcbf99c3 100644
+--- a/arch/arm/boot/dts/VFD500.dts
++++ b/arch/arm/boot/dts/VFD500.dts
+@@ -734,3 +734,9 @@
+ 
+ #include "VFD500/cust.dtsi"
+ /*End of this file, DO NOT ADD ANYTHING HERE*/
++
++/* VFD500 modem image (LR9.W1444 lwg) is built for a 48MB MD1 region (header md size
++ * 0x3000000); the Nokia 1 layout reserves 56MB. md_size + 64KB smem. */
++&ccci_md1_mem {
++	size = <0 0x3010000>;
++};
+diff --git a/arch/arm/boot/dts/mt6735m.dts b/arch/arm/boot/dts/mt6735m.dts
+index 10aa5784..3a3979bc 100644
+--- a/arch/arm/boot/dts/mt6735m.dts
++++ b/arch/arm/boot/dts/mt6735m.dts
+@@ -147,7 +147,7 @@
+ 						reg = <0 0x43000000 0 0x30000>;
+ 				};
+ 
+-		reserve-memory-ccci_md1 {
++		ccci_md1_mem: reserve-memory-ccci_md1 {
+ 						compatible = "mediatek,reserve-memory-ccci_md1";
+ 						no-map;
+ 						size = <0 0x3810000>; // md_size+smem_size
+-- 
+2.43.0
+

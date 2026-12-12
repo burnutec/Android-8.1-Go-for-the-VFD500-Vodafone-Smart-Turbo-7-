@@ -1,0 +1,62 @@
+From 0dfe9b279f0e3e4f15561e579d73cde0e9e40dec Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 21:31:54 +0100
+Subject: [PATCH 07/12] VFD500: touch (cap_touch_bak name) and PMIC charger
+ fixes already in the running kernels
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X8G65HXyreFbxrS3EecwSn
+---
+ .../touchscreen/mediatek/ft6336s/focaltech_core.c    |  1 +
+ .../misc/mediatek/power/mt6735/charging_hw_pmic.c    | 12 +++++++++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/input/touchscreen/mediatek/ft6336s/focaltech_core.c b/drivers/input/touchscreen/mediatek/ft6336s/focaltech_core.c
+index 68c0b383..00e6bdd1 100755
+--- a/drivers/input/touchscreen/mediatek/ft6336s/focaltech_core.c
++++ b/drivers/input/touchscreen/mediatek/ft6336s/focaltech_core.c
+@@ -227,6 +227,7 @@ extern void mt_eint_registration(unsigned int eint_num, unsigned int flow, void
+ 
+ static const struct of_device_id ft6336s_dt_match[] = {
+ 	{.compatible = "mediatek,cap_touch1"},
++	{.compatible = "mediatek,cap_touch_bak"},	/* name used by TCL Pixi4-5 4G / VFD500 dtb */
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, ft6336s_dt_match);
+diff --git a/drivers/misc/mediatek/power/mt6735/charging_hw_pmic.c b/drivers/misc/mediatek/power/mt6735/charging_hw_pmic.c
+index b8bd1dfc..c960af1a 100644
+--- a/drivers/misc/mediatek/power/mt6735/charging_hw_pmic.c
++++ b/drivers/misc/mediatek/power/mt6735/charging_hw_pmic.c
+@@ -38,7 +38,7 @@
+  /* ============================================================ // */
+  /* global variable */
+  /* ============================================================ // */
+-kal_bool chargin_hw_init_done = KAL_TRUE;
++extern kal_bool chargin_hw_init_done; /* VFD500: defined in battery_common.c */
+ kal_bool charging_type_det_done = KAL_TRUE;
+ 
+ const unsigned int VBAT_CV_VTH[] = {
+@@ -192,6 +192,7 @@ static unsigned int charging_hw_init(void *data)
+ {
+ 	unsigned int status = STATUS_OK;
+ 
++	chargin_hw_init_done = KAL_TRUE;	/* PMIC linear charger is ready immediately */
+ 	pmic_set_register_value(PMIC_RG_CHRWDT_TD, 0);	/* CHRWDT_TD, 4s */
+ 	pmic_set_register_value(PMIC_RG_CHRWDT_INT_EN, 1);	/* CHRWDT_INT_EN */
+ 	pmic_set_register_value(PMIC_RG_CHRWDT_EN, 1);	/* CHRWDT_EN */
+@@ -720,3 +721,12 @@ signed int chr_control_interface(CHARGING_CTRL_CMD cmd, void *data)
+ 
+ 	return status;
+ }
++
++/* VFD500: the PMIC linear charger needs no async init - mark it ready at boot,
++ * as the original static initialiser did, so BAT_thread never waits on it. */
++static int __init vfd500_pmic_charger_ready(void)
++{
++	chargin_hw_init_done = KAL_TRUE;
++	return 0;
++}
++early_initcall(vfd500_pmic_charger_ready);
+-- 
+2.43.0
+

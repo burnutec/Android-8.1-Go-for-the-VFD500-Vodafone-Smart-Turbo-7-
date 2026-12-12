@@ -22,7 +22,7 @@
 /dev/block/mmcblk0p13     /secro             emmc   defaults                                                 defaults
 /dev/block/mmcblk0p15     /tee1              emmc   defaults                                                 defaults
 /dev/block/mmcblk0p16     /tee2              emmc   defaults                                                 defaults
-/dev/block/mmcblk0p20     /simlock           ext4   ro                                                       wait,check,formattable
+/dev/block/mmcblk0p20     /simlock           ext4   ro,noload                                                wait
 # removable
 /devices/mtk-msdc.0/11240000.msdc1*  auto  auto  defaults  voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/platform/mt_usb*            auto  auto  defaults  voldmanaged=usbotg:auto
