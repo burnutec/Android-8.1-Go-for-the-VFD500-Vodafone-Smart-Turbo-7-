@@ -30,11 +30,13 @@ Project Log:
  
  * (2026.12.12 )
   - Powered off charging.
+  - Notification LED while system running and plugged in.
+
 * Doesn't work : 
  - Front Camera.
 * Untested :
  - Flash, 4G network,
- - Call , Messages , Charging LED.
+ - Call , Messages.
 
 Credits:
  - Kernel 3.18.79 base Nokia 1 HMD (MT6737M) V1.43E & Vendor (FRT-140A OST, Mali r18p0) adapted to the VFD500.
