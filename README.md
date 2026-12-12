@@ -18,22 +18,22 @@ Variants: VFD500/501/502.
 - Customized Android 6.0.
 
 Project Log:
-* ( 2026.12.09 )
+* ( 2026.12.09. )
  - Works:
  - Screen + Touchscreen + Capacitive keys + Key Light.
  - Sound , Bluetooth , Wifi.
  - Battery Charging and Estimates
  - Back Camera , unusable with Stock Camera App. Open Camera can use it just fine.
  
- * (2026.12.10 )
+ * (2026.12.10. )
  - Own TWRP recovery, installing zips.
  
- * (2026.12.12 )
+ * (2026.12.12. )
   - Powered off charging.
   - Notification LED while system running and plugged in.
 
 * Doesn't work : 
- - Front Camera.
+ - Front Camera. ( not a huge loss here )
 * Untested :
  - Flash, 4G network,
  - Call , Messages.
@@ -43,6 +43,6 @@ Credits:
  - My own Phone's dump (done by burnutec): Vodafone v8FCU firmware (modem, stock settings reference)
  - LineageOS 15.1 ( Android 8.1 Go )
  - MediaTek / Nokia connectivity modules (CRC-adapted)
- - TeamWin fot TWRP recovery.
-* WSL.   
+ - TeamWin for TWRP recovery.
+ - WSL.   
 Warning: DO NOT format these partitons: nvdata , nvram , protect1, protect2
