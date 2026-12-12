@@ -32,11 +32,12 @@ Project Log:
   - Powered off charging.
   - Notification LED while system running and plugged in.
   - Flash - Torch.
+  - Phone asks for PIN. 
 
 * Doesn't work : 
  - Front Camera. ( not a huge loss here )
 * Untested :
- - 4G network,Call , Messages.
+ - Unable to test since sim lock from a defunct oprator: 4G network,Call , Messages. 
 
 Credits:
  - Kernel 3.18.79 base Nokia 1 HMD (MT6737M) V1.43E & Vendor (FRT-140A OST, Mali r18p0) adapted to the VFD500.
