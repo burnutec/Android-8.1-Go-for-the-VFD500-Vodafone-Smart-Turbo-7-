@@ -44,5 +44,5 @@ Credits:
  - LineageOS 15.1 ( Android 8.1 Go )
  - MediaTek / Nokia connectivity modules (CRC-adapted)
  - TeamWin fot TWRP recovery.
-*    
+* WSL.   
 Warning: DO NOT format these partitons: nvdata , nvram , protect1, protect2
